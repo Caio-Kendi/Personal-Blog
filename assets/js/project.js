@@ -76,16 +76,6 @@
       </section>`;
   }
 
-  function banner(p, num) {
-    if (p.img) {
-      return `<div class="pj-banner" data-reveal="slab"
-        style="background-image:url('${esc(p.img)}');background-size:cover;background-position:center"></div>`;
-    }
-    return `<div class="pj-banner concrete" data-reveal="slab">
-      <span class="big" aria-hidden="true">${num}</span>
-    </div>`;
-  }
-
   function links(p) {
     const out = [];
     if (p.links?.live) {
@@ -108,7 +98,6 @@
   function render() {
     const num = pad(index + 1);
     const body = project.body[lang] || project.body.pt;
-    const gallery = Number(project.gallery) || 0;
 
     document.title = `${pick(project.title, lang)} · ${SITE.name}`;
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
@@ -122,8 +111,6 @@
         <h1 class="pj-title">${esc(pick(project.title, lang))}</h1>
         <p class="pj-sub">${esc(pick(project.summary, lang))}</p>
       </section>
-
-      ${banner(project, num)}
 
       <div class="pj-grid">
         <dl class="pj-meta">
@@ -153,14 +140,6 @@
 
         <div class="pj-body" data-reveal>
           ${body.map((b) => `<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}
-          ${
-            gallery
-              ? `<div class="pj-gallery">${Array.from(
-                  { length: gallery },
-                  () => `<div class="concrete"></div>`
-                ).join("")}</div>`
-              : ""
-          }
         </div>
       </div>
 

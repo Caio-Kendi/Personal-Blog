@@ -138,7 +138,8 @@ const SITE = {
 /* ==========================================================================
    PROJETOS - a ordem aqui é a ordem no site.
    slug: usado na URL (project.html?p=slug). Sem espaços nem acentos.
-   img:  caminho da imagem de capa, ou null para usar a placa de cimento.
+   O projeto é contado pelo texto: título, resumo e estudo de caso. Não há
+   capa nem galeria, então nenhuma linha depende de imagem que não existe.
    ========================================================================== */
 
 const PROJECTS = [
@@ -169,8 +170,6 @@ const PROJECTS = [
         "Operational automation cuts days of manual work and removes the need for a dedicated team per account.",
       ],
     },
-    img: null,
-    gallery: 3, // quantos blocos de imagem mostrar na página do projeto
     body: {
       pt: [
         {
@@ -225,8 +224,6 @@ const PROJECTS = [
     },
     stack: ["Midjourney", "CapCut", "Canva", "ChatGPT"],
     links: { live: "https://caio-kendi.github.io/Parallel-Studios/", repo: "https://github.com/Caio-Kendi/Parallel-Studios" },
-    img: null,
-    gallery: 4,
     body: {
       pt: [
         {
@@ -275,8 +272,6 @@ const PROJECTS = [
     /* o site fica na pasta irmã "Ghost Prod"; se publicar em domínio
        próprio, troque por URL absoluta */
     links: { live: "https://caio-kendi.github.io/Vault-Ghost-Prod/", repo: "https://github.com/Caio-Kendi/Vault-Ghost-Prod" },
-    img: null,
-    gallery: 3,
     body: {
       pt: [
         {
@@ -331,8 +326,6 @@ const PROJECTS = [
     },
     stack: ["Python", "SQL Server", "Next.js", "SAP", "Excel"],
     links: { live: "", repo: "" },
-    img: null,
-    gallery: 2,
     body: {
       pt: [
         {
@@ -387,8 +380,6 @@ const PROJECTS = [
       "Master Vector",
     ],
     links: { live: "", repo: "" },
-    img: null,
-    gallery: 2,
     body: {
       pt: [
         {
@@ -443,8 +434,6 @@ const PROJECTS = [
       "AI Red Teaming",
     ],
     links: { live: "", repo: "" },
-    img: null,
-    gallery: 2,
     body: {
       pt: [
         {

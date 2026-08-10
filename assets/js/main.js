@@ -106,7 +106,6 @@
 
   const linhaProjeto = (p, i) => `
     <a class="row" href="project.html?p=${encodeURIComponent(p.slug)}"
-       data-num="${pad(i + 1)}" data-img="${p.img ? esc(p.img) : ""}"
        aria-label="${esc(pick(p.title, lang))} · ${esc(t("work.open", lang))}">
       <span class="row__num">${pad(i + 1)}</span>
       <h3 class="row__title">${esc(pick(p.title, lang))}</h3>
@@ -529,18 +528,15 @@
     addEventListener("keydown", (e) => e.key === "Escape" && close());
   }
 
-  /* ======================================================== cursor + previa */
+  /* ======================================================== cursor */
 
   function initPointer() {
     if (!fine) return;
 
     const ring = $(".ring");
-    const preview = $("[data-preview]");
-    const previewNum = $("[data-preview-num]");
-    const previewInner = $(".preview__inner");
 
     let mx = innerWidth / 2, my = innerHeight / 2;
-    let rx = mx, ry = my, px = mx, py = my;
+    let rx = mx, ry = my;
 
     addEventListener(
       "pointermove",
@@ -556,16 +552,7 @@
     const loop = () => {
       rx += (mx - rx) * 0.18;
       ry += (my - ry) * 0.18;
-      px += (mx - px) * 0.09;
-      py += (my - py) * 0.09;
-
       if (ring) ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      if (preview) {
-        const tilt = (mx - px) * 0.04;
-        preview.style.transform =
-          `translate(${px}px, ${py}px) translate(-50%, -50%) rotate(${tilt.toFixed(2)}deg)` +
-          (preview.classList.contains("is-on") ? " scale(1)" : " scale(0.94)");
-      }
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
@@ -578,26 +565,6 @@
       if (e.target.closest("a, button")) ring?.classList.remove("is-big");
     });
 
-    /* previa do projeto sob o cursor */
-    const list = $("[data-projects]");
-    if (!list || !preview) return;
-
-    list.addEventListener("pointerover", (e) => {
-      const row = e.target.closest(".row");
-      if (!row) return;
-      if (previewNum) previewNum.textContent = row.dataset.num;
-      if (previewInner) {
-        previewInner.querySelector("img")?.remove();
-        if (row.dataset.img) {
-          const img = document.createElement("img");
-          img.src = row.dataset.img;
-          img.alt = "";
-          previewInner.appendChild(img);
-        }
-      }
-      preview.classList.add("is-on");
-    });
-    list.addEventListener("pointerleave", () => preview.classList.remove("is-on"));
   }
 
   /* ======================================================== boot */

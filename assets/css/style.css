@@ -20,11 +20,9 @@
   --muted:      #8b8b8b;
   --faint:      #5c5c5c;
 
-  /* Cinza de placa, usado em placeholders de imagem */
-  --cement:      #4a4a4a;
+  /* Cinza de cimento: fundo de estados invertidos e detalhes de trilho */
   --cement-deep: #2a2a2a;
   --cement-pale: #9a9a9a;
-  --on-cement:   #ffffff;
 
   --line:       rgba(255, 255, 255, 0.22);
   --line-soft:  rgba(255, 255, 255, 0.09);
@@ -152,35 +150,6 @@ h1, h2, h3, h4 {
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-}
-
-/* Placa cinza usada onde ainda nao existe imagem de projeto */
-.concrete {
-  position: relative;
-  background-color: var(--cement-deep);
-  background-image:
-    radial-gradient(58% 44% at 22% 24%, rgba(255, 255, 255, 0.10), transparent 62%),
-    radial-gradient(46% 52% at 78% 68%, rgba(0, 0, 0, 0.45), transparent 64%),
-    radial-gradient(34% 30% at 62% 12%, rgba(255, 255, 255, 0.06), transparent 60%),
-    radial-gradient(52% 42% at 30% 88%, rgba(0, 0, 0, 0.35), transparent 66%),
-    var(--noise);
-  background-blend-mode: soft-light, multiply, overlay, multiply, overlay;
-  color: var(--on-cement);
-  overflow: hidden;
-}
-
-.concrete::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(
-    to right,
-    transparent calc(var(--joint, 50%) - 0.5px),
-    rgba(255, 255, 255, 0.07) calc(var(--joint, 50%) - 0.5px),
-    rgba(255, 255, 255, 0.07) calc(var(--joint, 50%) + 0.5px),
-    transparent calc(var(--joint, 50%) + 0.5px)
-  );
-  pointer-events: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -797,35 +766,6 @@ h1, h2, h3, h4 {
   color: var(--faint);
 }
 
-/* Previa que segue o cursor */
-.preview {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 60;
-  width: clamp(14rem, 22vw, 21rem);
-  aspect-ratio: 4 / 3;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.94);
-  /* transform e conduzido por requestAnimationFrame, sem transicao aqui */
-  transition: opacity 0.4s var(--ease);
-  will-change: transform;
-}
-.preview.is-on { opacity: 1; }
-.preview__inner { position: absolute; inset: 0; overflow: hidden; }
-.preview__inner img { width: 100%; height: 100%; object-fit: cover; }
-.preview__num {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-family: var(--mono);
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.5);
-}
-
 /* --------------------------------------------------------------------------
    11. Sobre mim
    -------------------------------------------------------------------------- */
@@ -1232,7 +1172,7 @@ h1, h2, h3, h4 {
    18. Pagina de projeto
    -------------------------------------------------------------------------- */
 
-.pj-head { padding-block: 7rem clamp(3rem, 8vh, 5rem); }
+.pj-head { padding-block: 7rem clamp(2.5rem, 6vh, 4rem); }
 .pj-back {
   display: inline-flex;
   align-items: center;
@@ -1264,25 +1204,13 @@ h1, h2, h3, h4 {
   max-width: 44ch;
 }
 
-.pj-banner {
-  position: relative;
-  aspect-ratio: 16 / 7;
-  margin-bottom: clamp(3rem, 8vh, 6rem);
-}
-.pj-banner .big {
-  position: absolute;
-  right: clamp(1rem, 3vw, 3rem);
-  bottom: clamp(1rem, 3vw, 2.5rem);
-  font-family: var(--mono);
-  font-size: clamp(3rem, 9vw, 8rem);
-  line-height: 1;
-  opacity: 0.3;
-}
-
+/* Sem a placa de capa, o fio faz a separacao entre a abertura e o caso. */
 .pj-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.36fr) minmax(0, 1fr);
   gap: clamp(2rem, 6vw, 6rem);
+  border-top: 1px solid var(--line-soft);
+  padding-top: clamp(2.5rem, 6vh, 4rem);
   padding-bottom: var(--section-y);
 }
 .pj-meta { align-self: start; position: sticky; top: 6rem; display: grid; gap: 1.6rem; }
@@ -1310,18 +1238,6 @@ h1, h2, h3, h4 {
   color: var(--ink);
   padding-top: 1.75rem;
 }
-.pj-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-  gap: 1rem;
-  padding-top: 1.5rem;
-}
-.pj-gallery > div { aspect-ratio: 4 / 3; }
-/* placas espelhadas e com junta deslocada, nenhuma repete a anterior */
-.pj-gallery > div:nth-child(2n) { --joint: 34%; transform: scaleX(-1); }
-.pj-gallery > div:nth-child(3n) { --joint: 71%; filter: brightness(1.25); }
-.pj-gallery > div:nth-child(4n) { --joint: 22%; transform: scaleY(-1); }
-
 .pj-nav {
   display: flex;
   flex-wrap: wrap;
@@ -1361,7 +1277,7 @@ h1, h2, h3, h4 {
 @media (max-width: 860px) {
   :root { --side: 0rem; --rail: 0rem; --section-y: 4.5rem; }
   body { padding: 0; }
-  .rail, .preview, .ring { display: none; }
+  .rail, .ring { display: none; }
 
   /* a barra lateral virou uma faixa no topo */
   .side {
@@ -1464,7 +1380,7 @@ h1, h2, h3, h4 {
   /* O currículo em papel cabe em 2 páginas: sai tudo que é do site, mais os
      parágrafos longos do Sobre e as Notas, que são leitura de tela. O que
      um recrutador precisa continua: topo, projetos, dados, stack e trajetória. */
-  .grain, .side, .tools, .rail, .overlay, .preview, .ring, .hero__photo,
+  .grain, .side, .tools, .rail, .overlay, .ring, .hero__photo,
   .hero__media, .scroll-cue, .marquee, .about__mark,
   .cv__actions, .socials, .row__arrow, .section__note,
   .about__body, #notes, .index__foot { display: none !important; }
