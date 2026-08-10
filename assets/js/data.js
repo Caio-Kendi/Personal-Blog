@@ -224,7 +224,7 @@ const PROJECTS = [
       en: "AI-enhanced artist: I build artwork from each company's identity: landing page heroes and illustration, marketing pieces and music cover art.",
     },
     stack: [],
-    links: { live: "../parallel-studios/index.html", repo: "https://github.com/Caio-Kendi/Parallel-Studios" },
+    links: { live: "https://caio-kendi.github.io/Parallel-Studios/", repo: "https://github.com/Caio-Kendi/Parallel-Studios" },
     img: null,
     gallery: 4,
     body: {
@@ -274,7 +274,7 @@ const PROJECTS = [
     stack: [],
     /* o site fica na pasta irmã "Ghost Prod"; se publicar em domínio
        próprio, troque por URL absoluta */
-    links: { live: "../Ghost%20Prod/index.html", repo: "https://github.com/Caio-Kendi/Vault-Ghost-Prod" },
+    links: { live: "https://caio-kendi.github.io/Vault-Ghost-Prod/", repo: "https://github.com/Caio-Kendi/Vault-Ghost-Prod" },
     img: null,
     gallery: 3,
     body: {
