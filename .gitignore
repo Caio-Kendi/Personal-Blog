@@ -1,0 +1,13 @@
+# Configuração local de ferramenta, não do projeto
+.claude/
+.vscode/
+.idea/
+
+# Sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Rascunhos e arquivos de teste temporários
+_*.html
+*.tmp

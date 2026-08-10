@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Currículo - documento, não página de site.
+
+   As regras aqui existem para o arquivo ser lido por gente E por triagem
+   automática. Por isso: coluna única, títulos de seção convencionais, texto
+   selecionável de verdade, nada de tabela de layout, nada de informação
+   presa em imagem e nada de conteúdo escondido por CSS.
+   ========================================================================== */
+
+:root {
+  --papel: #ffffff;
+  --tinta: #16181d;
+  --tinta-2: #3d434e;
+  --fio: #d8dbe1;
+  --marca: #16181d;
+
+  --texto: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html { background: #eceef1; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: #eceef1;
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 15px;
+  line-height: 1.55;
+  padding: 0 1rem 4rem;
+}
+
+ul { list-style: none; }
+a { color: inherit; }
+
+/* --------------------------------------------------------------------------
+   Barra de ações (fora do documento e fora da impressão)
+   -------------------------------------------------------------------------- */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0.9rem 0;
+  font-size: 0.8125rem;
+}
+.bar__back { color: var(--tinta-2); text-decoration: none; }
+.bar__back:hover { color: var(--tinta); text-decoration: underline; }
+.bar__acoes { display: flex; align-items: center; gap: 0.5rem; }
+
+.bar__lang, .bar__pdf {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--fio);
+  background: #fff;
+  color: var(--tinta);
+  padding: 0.45rem 0.9rem;
+  border-radius: 2px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.bar__lang { min-width: 3.2rem; }
+.bar__lang:hover, .bar__pdf:hover { border-color: var(--tinta); }
+.bar__pdf { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.bar__pdf:hover { background: #000; }
+
+/* --------------------------------------------------------------------------
+   A folha
+   -------------------------------------------------------------------------- */
+
+.folha {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--papel);
+  padding: 3.4rem 3.2rem 3.6rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   Cabeçalho
+   -------------------------------------------------------------------------- */
+
+.cab { padding-bottom: 1.4rem; margin-bottom: 1.6rem; border-bottom: 2px solid var(--tinta); }
+
+.cab h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.cab__cargo {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--tinta-2);
+  padding-top: 0.2rem;
+}
+/* contato em texto corrido: o leitor automático precisa achar e-mail e URL
+   como texto, não como ícone */
+.cab__contato {
+  font-size: 0.875rem;
+  color: var(--tinta-2);
+  padding-top: 0.6rem;
+  word-break: break-word;
+}
+.cab__contato a { text-decoration: none; }
+.cab__contato a:hover { text-decoration: underline; }
+
+/* --------------------------------------------------------------------------
+   Seções
+   -------------------------------------------------------------------------- */
+
+.bloco { margin-bottom: 1.5rem; }
+.bloco h2 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--marca);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--fio);
+}
+
+.bloco > div > p { color: var(--tinta-2); }
+.bloco > div > p + p { padding-top: 0.5rem; }
+
+/* --------------------------------------------------------------------------
+   Entradas de experiência, projeto e formação
+   -------------------------------------------------------------------------- */
+
+.item { margin-bottom: 1.05rem; break-inside: avoid; }
+.item:last-child { margin-bottom: 0; }
+
+.item__topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.item__cargo { font-size: 1rem; font-weight: 700; }
+.item__quando {
+  font-size: 0.8125rem;
+  color: var(--tinta-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.item__org { font-size: 0.9375rem; font-weight: 600; color: var(--tinta-2); }
+
+.item ul { padding-top: 0.35rem; }
+.item li {
+  position: relative;
+  padding-left: 0.95rem;
+  color: var(--tinta-2);
+  margin-bottom: 0.15rem;
+}
+.item li::before {
+  content: "\2022";
+  position: absolute;
+  left: 0.15rem;
+  color: var(--tinta);
+}
+
+/* --------------------------------------------------------------------------
+   Competências: lista de palavras, que é o que a triagem procura
+   -------------------------------------------------------------------------- */
+
+.skill { margin-bottom: 0.4rem; }
+.skill b { font-weight: 700; }
+.skill span { color: var(--tinta-2); }
+
+/* --------------------------------------------------------------------------
+   Impressão: é aqui que o PDF nasce
+   -------------------------------------------------------------------------- */
+
+@page { size: A4; margin: 14mm 15mm; }
+
+@media print {
+  html, body { background: #fff; padding: 0; font-size: 10.4pt; line-height: 1.42; }
+  .bar { display: none !important; }
+
+  .folha {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .cab { padding-bottom: 0.5rem; margin-bottom: 0.7rem; }
+  .cab h1 { font-size: 19pt; }
+  .cab__cargo { font-size: 11pt; }
+  .cab__contato { font-size: 9pt; padding-top: 0.3rem; }
+
+  .bloco { margin-bottom: 0.75rem; }
+  .bloco h2 { font-size: 9pt; padding-bottom: 0.25rem; margin-bottom: 0.4rem; break-after: avoid; }
+
+  .item { margin-bottom: 0.55rem; }
+  .item__cargo { font-size: 10.6pt; }
+  .item__org { font-size: 10pt; }
+  .item__quando { font-size: 9pt; }
+
+  /* links viram texto legível no papel, sem duplicar o que já está no cabeçalho */
+  a { text-decoration: none; color: inherit; }
+}
+
+/* --------------------------------------------------------------------------
+   Telas pequenas
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  body { padding: 0 0.75rem 3rem; }
+  .folha { padding: 2rem 1.4rem 2.4rem; }
+  .cab h1 { font-size: 1.6rem; }
+  .item__topo { flex-direction: column; gap: 0.1rem; }
+}
