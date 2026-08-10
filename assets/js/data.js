@@ -86,7 +86,7 @@ const SITE = {
   email: "caio.nakashima53@gmail.com",
   socials: [
     { label: "LinkedIn", icon: "linkedin", handle: "in/caio-kendi-nakashima", url: "https://www.linkedin.com/in/caio-kendi-nakashima/" },
-    { label: "GitHub",   icon: "github",   handle: "@caio-kendi", url: "https://github.com/caio-kendi" },
+    { label: "GitHub",   icon: "github",   handle: "@Caio-Kendi", url: "https://github.com/Caio-Kendi" },
     { label: "E-mail",   icon: "mail",     handle: "caio.nakashima53@gmail.com", url: "mailto:caio.nakashima53@gmail.com" },
   ],
 
@@ -224,7 +224,7 @@ const PROJECTS = [
       en: "AI-enhanced artist: I build artwork from each company's identity: landing page heroes and illustration, marketing pieces and music cover art.",
     },
     stack: [],
-    links: { live: "../parallel-studios/index.html", repo: "" },
+    links: { live: "../parallel-studios/index.html", repo: "https://github.com/Caio-Kendi/Parallel-Studios" },
     img: null,
     gallery: 4,
     body: {
@@ -274,7 +274,7 @@ const PROJECTS = [
     stack: [],
     /* o site fica na pasta irmã "Ghost Prod"; se publicar em domínio
        próprio, troque por URL absoluta */
-    links: { live: "../Ghost%20Prod/index.html", repo: "" },
+    links: { live: "../Ghost%20Prod/index.html", repo: "https://github.com/Caio-Kendi/Vault-Ghost-Prod" },
     img: null,
     gallery: 3,
     body: {
