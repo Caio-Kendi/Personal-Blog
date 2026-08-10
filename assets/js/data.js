@@ -154,7 +154,7 @@ const PROJECTS = [
       pt: "Agência de marketing e gestão para pequenas e médias empresas e freelancers: geração de site com SEO, métricas de tráfego pago e dashboards de planejamento, tudo dentro do mesmo produto.",
       en: "Marketing and management agency for small and mid-sized businesses and freelancers: site generation with SEO, paid-traffic metrics and planning dashboards, all inside one product.",
     },
-    stack: [],
+    stack: ["HTML", "CSS", "JavaScript", "SQL", "Supabase", "Resend", "Meta Ads API", "Google Ads API", "Claude", "Lovable", "Vercel"],
     /* aponta para o domínio ao vivo: o que estiver no ar aparece no currículo */
     links: { live: "https://vornmanagement.com.br", repo: "" },
     /* `cv` são os bullets curtos que aparecem no currículo (cv.html). O site
@@ -223,7 +223,7 @@ const PROJECTS = [
       pt: "Artista AI enhanced: crio arte a partir da identidade de cada empresa: hero e ilustração de landing page, peça de marketing e capa de arte de música.",
       en: "AI-enhanced artist: I build artwork from each company's identity: landing page heroes and illustration, marketing pieces and music cover art.",
     },
-    stack: [],
+    stack: ["Midjourney", "CapCut", "Canva", "ChatGPT"],
     links: { live: "https://caio-kendi.github.io/Parallel-Studios/", repo: "https://github.com/Caio-Kendi/Parallel-Studios" },
     img: null,
     gallery: 4,
@@ -271,7 +271,7 @@ const PROJECTS = [
       pt: "Loja de músicas eletrônicas com tracks anunciadas por produtores que trabalham como ghost producers, incluindo faixas geradas por IA e faixas AI enhanced.",
       en: "An electronic music store where producers working as ghost producers list their own tracks, including AI-generated and AI-enhanced ones.",
     },
-    stack: [],
+    stack: ["PayPal", "Transferência bancária"],
     /* o site fica na pasta irmã "Ghost Prod"; se publicar em domínio
        próprio, troque por URL absoluta */
     links: { live: "https://caio-kendi.github.io/Vault-Ghost-Prod/", repo: "https://github.com/Caio-Kendi/Vault-Ghost-Prod" },
@@ -288,6 +288,10 @@ const PROJECTS = [
           p: "Uma loja onde o produtor anuncia a própria track: catálogo com prévia, página por faixa e checkout. Parte do acervo é gerada por IA e parte é AI enhanced (produção humana com IA no processo), e isso fica declarado na ficha da faixa, não escondido. Como eu também produzo, a Vault não cobra taxa: o valor da faixa vai 100% para quem fez.",
         },
         {
+          h: "Como a venda acontece",
+          p: "O acervo sai de mim e de produtores amigos. A negociação é direta entre o produtor e a label ou cliente que quer comprar, e o pagamento acompanha a origem: PayPal para o exterior, transferência bancária no Brasil. A plataforma unifica catálogo, prévia e material de divulgação num lugar só, para o produtor não precisar montar vitrine e marketing por conta própria.",
+        },
+        {
           h: "A ponte com a direção de arte",
           p: "As capas e alguns dos clipes do catálogo são gerados por mim, no mesmo processo da Parallel Studios. Na prática os dois se alimentam: a loja precisa de identidade visual em volume e a direção de arte precisa de um lugar onde essa produção viva e seja vista.",
         },
@@ -300,6 +304,10 @@ const PROJECTS = [
         {
           h: "What I did",
           p: "A store where the producer lists their own track: catalogue with previews, a page per track and checkout. Part of the catalogue is AI-generated and part is AI enhanced (human production with AI in the loop), and that is stated on the track page, not hidden. Since I produce too, Vault takes no cut: the full price of a track goes to whoever made it.",
+        },
+        {
+          h: "How a sale works",
+          p: "The catalogue comes from me and from producer friends. The deal is direct between the producer and the label or client buying, and payment follows the origin: PayPal abroad, bank transfer in Brazil. The platform pulls catalogue, previews and promotional material into one place, so the producer doesn't have to build a storefront and run marketing on their own.",
         },
         {
           h: "The bridge to art direction",
@@ -321,7 +329,7 @@ const PROJECTS = [
       pt: "Um lugar só para a operação de projetos e procurement: timelines, propostas, fornecedores e clientes, prazos, dashboards de métricas e trilha de auditoria.",
       en: "One place for project and procurement operations: timelines, proposals, suppliers and clients, deadlines, metric dashboards and an audit trail.",
     },
-    stack: [],
+    stack: ["Python", "SQL Server", "Next.js", "SAP", "Excel"],
     links: { live: "", repo: "" },
     img: null,
     gallery: 2,
@@ -488,12 +496,26 @@ const STACK = [
     ],
   },
   {
-    title: { pt: "Dados e código", en: "Data & code" },
+    title: { pt: "Desenvolvimento", en: "Development" },
+    items: [
+      { name: "HTML" },
+      { name: "CSS" },
+      { name: "JavaScript" },
+      { name: "Next.js" },
+      { name: "Python" },
+      { name: "Vercel" },
+    ],
+  },
+  {
+    title: { pt: "Dados e integração", en: "Data & integration" },
     items: [
       { name: "SQL" },
-      { name: "Python" },
+      { name: "SQL Server" },
+      { name: "Supabase" },
       { name: { pt: "Modelagem de dados", en: "Data modelling" } },
-      { name: { pt: "Arquitetura de software", en: "Software architecture" } },
+      { name: { pt: "Integração de API", en: "API integration" } },
+      { name: "SAP" },
+      { name: "Excel" },
     ],
   },
   {
@@ -515,8 +537,8 @@ const STACK = [
 /* Faixa deslizante no topo da seção Stack */
 const MARQUEE = [
   "RAG", "AI Agents", "LangGraph", "QLoRA", "Vector Search",
-  "Python", "SQL", "Data Modelling", "Software Architecture",
-  "Web Security", "API Security", "AI Red Teaming",
+  "JavaScript", "Next.js", "Python", "SQL", "Supabase", "Vercel",
+  "API Integration", "Web Security", "API Security", "AI Red Teaming",
 ];
 
 /* ==========================================================================
